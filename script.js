@@ -8,7 +8,7 @@
  * validates and shows the confirmation, and signups are kept in this
  * browser's localStorage only.
  */
-const APPS_SCRIPT_URL = ""; // <-- PLACEHOLDER: paste the HireTriage Apps Script /exec URL here
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzOQxMnAfWcsHzwS9NuziqLk1doFF-PX-he6BvdYcauCBQvZgqrRn5hzPQUUuvzuvMM/exec";
 
 /* Recorded in the Source column so you can tell pages/campaigns apart. */
 const WAITLIST_SOURCE = "hiretriage-landing";
