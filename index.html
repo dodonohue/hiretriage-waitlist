@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireTriage — Stop AI Hiring Fraud Before It Wastes Recruiter Time</title>
+  <meta name="description" content="HireTriage screens 100% of applicants for AI hiring fraud and escalates only the riskiest ~5% to a 30-second Stripe Identity check. Built for mid-market HR teams. Join the waitlist or request a free Shadow Mode Audit.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HireTriage — Stop AI Hiring Fraud Before It Wastes Recruiter Time">
+  <meta property="og:description" content="Automated application-fraud triage and candidate verification for mid-market HR teams. Join the waitlist.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="setup-banner" id="setup-banner" hidden role="note">
+    <strong>Preview mode:</strong> no waitlist endpoint is configured yet, so signups are kept in this browser only. Paste your Google Apps Script <code>/exec</code> URL into <code>APPS_SCRIPT_URL</code> in <code>script.js</code>.
+    <button type="button" class="setup-close" aria-label="Dismiss">&times;</button>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="HireTriage home">
+        <svg class="logo-mark" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-nav" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#10B981"/><stop offset="1" stop-color="#047857"/></linearGradient></defs>
+  <rect x="3" y="3" width="34" height="34" rx="10" fill="url(#lg-nav)"/>
+  <path d="M11 12h18l-6.6 8v7.2l-4.8 2.6V20L11 12Z" fill="#fff"/>
+  <path d="m15.2 15.2 9.6 0" stroke="#A7F3D0" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+        <span class="brand-name">Hire<span>Triage</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How It Works</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn btn--primary btn--sm" href="#waitlist">Join Waitlist</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#how">How It Works</a>
+      <a href="#compliance">Compliance</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn btn--primary" href="#waitlist">Join Waitlist</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid hero-grid--wide">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Early access · Mid-market HR teams &amp; staffing agencies
+          </p>
+          <h1>Stop AI hiring fraud <span class="accent">before it wastes recruiter time.</span></h1>
+          <p class="lead">HireTriage is a lightweight trust layer in front of your hiring funnel. It screens 100% of applicants for fraud signals cheaply, then escalates only the riskiest ~5% to a 30-second ID verification — so your recruiters spend their time on real candidates.</p>
+          <div class="hero-cta">
+            <a class="btn btn--primary" href="#waitlist">Join Waitlist</a>
+            <a class="btn btn--outline" href="#waitlist" data-audit="1">Request Free Shadow Mode Audit</a>
+          </div>
+          <ul class="hero-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Works with CSV exports or your ATS</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Zero IDs stored on our servers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Human-in-the-loop — never auto-rejects</li>
+          </ul>
+        </div>
+
+        <!-- Triage queue preview -->
+        <div class="mock mock--queue" role="img" aria-label="HireTriage applicant triage queue: one verified candidate in green, one candidate needing a 30-second Stripe ID check in yellow, and one flagged candidate with a VoIP phone and overseas VPN in red.">
+          <div class="mock-bar"><span></span><span></span><span></span><em>HireTriage · Applicant triage queue</em></div>
+          <div class="queue">
+            <div class="queue-head">
+              <div><strong>Senior Backend Engineer</strong><small>1,284 applicants screened · 62 escalated</small></div>
+              <span class="queue-live"><i></i>Live</span>
+            </div>
+            <div class="queue-stats">
+              <div class="qs qs--green"><b>1,171</b><span>Verified</span></div>
+              <div class="qs qs--yellow"><b>62</b><span>ID check</span></div>
+              <div class="qs qs--red"><b>51</b><span>Flagged</span></div>
+            </div>
+            <ul class="queue-list">
+              <li class="qrow qrow--green">
+                <span class="avatar">AM</span>
+                <div class="qinfo"><strong>A. Morales</strong><small>Applied via Workable · 2h ago</small></div>
+                <span class="status status--green"><i></i>Green: Verified</span>
+              </li>
+              <li class="qrow qrow--yellow">
+                <span class="avatar">JK</span>
+                <div class="qinfo"><strong>J. Kim</strong><small>New email domain · IP mismatch</small></div>
+                <span class="status status--yellow"><i></i>Yellow: Needs 30s Stripe ID Check</span>
+              </li>
+              <li class="qrow qrow--red">
+                <span class="avatar">RT</span>
+                <div class="qinfo"><strong>R. Taylor</strong><small>Duplicate resume across 14 postings</small></div>
+                <span class="status status--red"><i></i>Red: Flagged — VoIP + Overseas VPN</span>
+              </li>
+            </ul>
+            <div class="queue-foot">
+              <span>Recruiter review required before any decision</span>
+              <span class="queue-pdf">PDF Fraud Audit Report</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section section--slate" id="problem">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">The Problem</p>
+          <h2>The AI hiring fraud flood is already here.</h2>
+          <p class="section-sub">Fake identities, proxy candidates, and AI-farmed applications are flooding mid-market hiring funnels — and recruiters are paying for it in hours.</p>
+        </div>
+        <div class="problem-grid">
+          <div class="problem-card stat-card">
+            <p class="stat">40%</p>
+            <h3>of US hiring managers</h3>
+            <p>have already interviewed a fake-identity candidate.</p>
+            <p class="source">Checkr 2026</p>
+          </div>
+          <div class="problem-card stat-card">
+            <p class="stat">9 hrs/wk</p>
+            <h3>average recruiter time lost</h3>
+            <p>to AI-farmed and duplicate applicants.</p>
+            <p class="source">HR Brew 2026</p>
+          </div>
+          <div class="problem-card stat-card problem-card--highlight">
+            <p class="stat">1 in 4</p>
+            <h3>candidate profiles</h3>
+            <p>projected to be fake by 2028.</p>
+            <p class="source">Gartner</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">How It Works</p>
+          <h2>Four steps from applicant flood to verified shortlist.</h2>
+        </div>
+        <div class="cards-4">
+          <article class="feature-card">
+            <span class="step">01</span>
+            <div class="icon icon--mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div>
+            <h3>Ingest</h3>
+            <p>Upload a CSV export or connect your ATS API in 60 seconds — Workable, BambooHR, Paycom, or Paylocity.</p>
+          </article>
+          <article class="feature-card">
+            <span class="step">02</span>
+            <div class="icon icon--blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></svg></div>
+            <h3>Automated triage</h3>
+            <p>Cheap automated screening on 100% of applicants: VoIP/burner phones, throwaway emails, duplicate or AI-farmed resumes, and IP/VPN mismatches.</p>
+          </article>
+          <article class="feature-card">
+            <span class="step">03</span>
+            <div class="icon icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/><path d="M15 10h4M15 14h3"/></svg></div>
+            <h3>Selective ID check</h3>
+            <p>Only the riskiest ~5% are escalated to a 30-second <strong>Stripe Identity</strong> check. Zero IDs are stored on our servers.</p>
+          </article>
+          <article class="feature-card">
+            <span class="step">04</span>
+            <div class="icon icon--mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h4M7 16h6"/><circle cx="17" cy="14.5" r="1.5"/></svg></div>
+            <h3>Dashboard &amp; report</h3>
+            <p>A clean Green/Yellow/Red recruiter dashboard plus a 1-click PDF Fraud Audit Report for hiring managers and compliance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE -->
+    <section class="section section--navy" id="compliance">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker kicker--light">Compliance &amp; Employer Protection</p>
+          <h2>A fake hire isn't just wasted time. It's legal exposure.</h2>
+          <p class="section-sub section-sub--light">Catching proxy and synthetic-identity candidates before offer and onboarding helps reduce serious compliance risk.</p>
+        </div>
+        <div class="compliance-grid">
+          <article class="comp-card">
+            <span class="comp-tag">OFAC Sanctions · Strict Liability</span>
+            <h3>Up to $377,700 per transaction</h3>
+            <p>Civil penalties under IEEPA can apply to paying even one paycheck to a sanctioned or proxy remote worker — regardless of intent.</p>
+          </article>
+          <article class="comp-card">
+            <span class="comp-tag">Form I-9 · INA / 8 CFR 274a.10</span>
+            <h3>$288–$28,619 per worker</h3>
+            <p>Catching borrowed or synthetic identities before onboarding helps avoid invalid I-9s, paperwork fines, and unauthorized-worker penalties.</p>
+          </article>
+          <article class="comp-card">
+            <span class="comp-tag">SOC 2, HIPAA &amp; Cyber-Insurance</span>
+            <h3>Block proxy hires before access</h3>
+            <p>Aligned with NIST SP 800-63A-4 identity-proofing guidance: stop proxy hires before they receive corporate laptops, VPN logins, or customer/PHI data access.</p>
+          </article>
+          <article class="comp-card comp-card--safe">
+            <span class="comp-tag">Privacy by Design</span>
+            <h3>Human-in-the-loop, zero ID storage</h3>
+            <p>Recruiters make every decision (Title VII / EEOC). Candidates verify directly through Stripe Identity, so no IDs or biometrics are stored by HireTriage — helping shield clients from Illinois BIPA exposure.</p>
+          </article>
+        </div>
+        <p class="compliance-note">HireTriage supports your compliance program; it is not legal advice.</p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section section--slate" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Transparent Pricing</p>
+          <h2>Volume-band pricing. No surprise bills.</h2>
+          <p class="section-sub">Priced by applicants screened per month, so a viral job post never turns into an unexpected invoice.</p>
+        </div>
+        <div class="pricing-grid pricing-grid--3">
+          <article class="price-card">
+            <h3>Starter</h3>
+            <p class="price-for">For lean HR teams</p>
+            <p class="price"><span>$399</span>/mo</p>
+            <ul class="checklist">
+              <li>Up to 1,000 applicants/mo</li>
+              <li>50 Stripe Identity checks included</li>
+              <li>CSV upload &amp; fraud triage</li>
+              <li>Green/Yellow/Red dashboard</li>
+            </ul>
+            <a class="btn btn--outline btn--block" href="#waitlist">Join waitlist</a>
+          </article>
+          <article class="price-card price-card--featured">
+            <span class="badge badge--popular">Most Popular</span>
+            <h3>Growth</h3>
+            <p class="price-for">For growing mid-market teams</p>
+            <p class="price"><span>$799</span>/mo</p>
+            <ul class="checklist">
+              <li>Up to 3,000 applicants/mo</li>
+              <li>150 ID checks included</li>
+              <li>Live ATS sync</li>
+              <li>1-click PDF Fraud Audit Report</li>
+            </ul>
+            <a class="btn btn--primary btn--block" href="#waitlist">Join waitlist</a>
+          </article>
+          <article class="price-card">
+            <h3>Scale</h3>
+            <p class="price-for">For high-volume hiring &amp; staffing</p>
+            <p class="price"><span>$1,499</span>/mo</p>
+            <ul class="checklist">
+              <li>Up to 10,000 applicants/mo</li>
+              <li>350 ID checks included</li>
+              <li>Multi-ATS / staffing workspaces</li>
+              <li>Custom volume above 10,000</li>
+            </ul>
+            <a class="btn btn--outline btn--block" href="#waitlist">Join waitlist</a>
+          </article>
+        </div>
+        <p class="pricing-note">Founding waitlist members get first access to the free Shadow Mode Audit.</p>
+      </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section class="section cta" id="waitlist">
+      <div class="container cta-grid">
+        <div class="cta-copy">
+          <p class="kicker kicker--light">Join the Waitlist</p>
+          <h2>See the fraud hiding in your applicant pipeline.</h2>
+          <p class="section-sub section-sub--light">Join the HireTriage waitlist, and optionally request a free Shadow Mode Audit: send a CSV of your last 300–500 applicants and get a 1-page Fraud Audit Report in 48 hours. No IT setup required.</p>
+          <ul class="hero-points hero-points--light">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free, zero-IT CSV audit</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Results in 48 hours</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Founding pilot pricing for early teams</li>
+          </ul>
+        </div>
+        <div class="signup-card">
+          <div class="signup-head">
+            <span class="badge">Early Access</span>
+            <h2>Join the waitlist</h2>
+            <p>Takes less than 30 seconds.</p>
+          </div>
+          <form class="waitlist-form" id="form-waitlist" novalidate>
+            <div class="field">
+              <label for="wl-name">Full Name</label>
+              <input id="wl-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required maxlength="120" aria-describedby="wl-name-err">
+              <p class="field-error" id="wl-name-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="wl-email">Work Email</label>
+              <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="jane@company.com" required maxlength="200" aria-describedby="wl-email-err">
+              <p class="field-error" id="wl-email-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="wl-company">Company Name</label>
+              <input id="wl-company" name="company" type="text" autocomplete="organization" placeholder="Acme Inc." required maxlength="160" aria-describedby="wl-company-err">
+              <p class="field-error" id="wl-company-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="wl-ats">Current ATS <span class="optional">(optional)</span></label>
+              <div class="select-wrap">
+                <select id="wl-ats" name="ats">
+                  <option value="">Select your ATS</option>
+                  <option value="Workable">Workable</option>
+                  <option value="BambooHR">BambooHR</option>
+                  <option value="Paycom">Paycom</option>
+                  <option value="Paylocity">Paylocity</option>
+                  <option value="Greenhouse">Greenhouse</option>
+                  <option value="Lever">Lever</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <label class="check-row" for="wl-audit">
+              <input id="wl-audit" name="shadow_audit" type="checkbox" value="Yes">
+              <span>Request a free Shadow Mode Audit on 300–500 recent applicants</span>
+            </label>
+            <button type="submit" class="btn btn--primary btn--block">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Join the HireTriage Waitlist</span>
+            </button>
+            <p class="form-status" role="alert"></p>
+            <p class="form-fineprint">We'll only use your details to contact you about HireTriage.</p>
+          </form>
+          <div class="waitlist-success" tabindex="-1" hidden>
+            <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+            <h3 class="success-title">You're on the HireTriage waitlist!</h3>
+            <p class="success-text">Thanks, <span data-success-name>there</span>. We'll email <strong data-success-email></strong> with next steps<span data-success-audit hidden>, including your free Shadow Mode Audit</span>.</p>
+            <p class="success-preview" hidden>Preview mode: this signup was saved in your browser only. Add your form endpoint in <code>script.js</code> to start collecting signups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="HireTriage home">
+        <svg class="logo-mark" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-foot" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#10B981"/><stop offset="1" stop-color="#047857"/></linearGradient></defs>
+  <rect x="3" y="3" width="34" height="34" rx="10" fill="url(#lg-foot)"/>
+  <path d="M11 12h18l-6.6 8v7.2l-4.8 2.6V20L11 12Z" fill="#fff"/>
+  <path d="m15.2 15.2 9.6 0" stroke="#A7F3D0" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+        <span class="brand-name">Hire<span>Triage</span></span>
+      </a>
+      <p class="footer-tag">Stop AI Hiring Fraud Before It Wastes Recruiter Time</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#how">How It Works</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#waitlist">Join Waitlist</a>
+      </nav>
+      <p class="footer-copy">© <span id="year">2026</span> HireTriage. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=1" defer></script>
+</body>
+</html>
